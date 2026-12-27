@@ -1,0 +1,33 @@
+.placeholder-page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.placeholder-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  padding: var(--space-32);
+}
+
+.placeholder-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-card__title {
+  font-size: 1.75rem;
+}
+
+.placeholder-card__body {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  max-width: 48ch;
+}

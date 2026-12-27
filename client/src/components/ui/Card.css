@@ -1,0 +1,22 @@
+.svara-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-24);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.svara-card--lavender {
+  background-color: var(--color-lavender);
+  border-color: transparent;
+}
+
+.svara-card--sage {
+  background-color: var(--color-sage);
+  border-color: transparent;
+}
+
+.svara-card--muted {
+  background-color: var(--color-bg);
+}
