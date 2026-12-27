@@ -1,6 +1,7 @@
 import { Router } from "express";
 import User from "../models/User.js";
 import { verifyFirebaseToken } from "../middleware/verifyFirebaseToken.js";
+import { logSafeError } from "../utils/logSafeError.js";
 
 const router = Router();
 
@@ -53,7 +54,7 @@ router.get("/me", async (req, res) => {
       user: formatUserProfile(user),
     });
   } catch (error) {
-    console.error("GET /api/users/me error:", error.message);
+    logSafeError("GET /api/users/me error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to load user profile.",
@@ -98,7 +99,7 @@ router.put("/me", async (req, res) => {
       user: formatUserProfile(updatedUser),
     });
   } catch (error) {
-    console.error("PUT /api/users/me error:", error.message);
+    logSafeError("PUT /api/users/me error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to update user profile.",
@@ -124,7 +125,7 @@ router.delete("/me", async (req, res) => {
       message: "User profile deleted.",
     });
   } catch (error) {
-    console.error("DELETE /api/users/me error:", error.message);
+    logSafeError("DELETE /api/users/me error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to delete user profile.",

@@ -7,6 +7,9 @@ function normalizeOrigin(origin) {
 export function getAllowedOrigins() {
   const configured = process.env.ALLOWED_ORIGINS;
   if (!configured || configured.trim() === "") {
+    if (process.env.NODE_ENV === "production") {
+      return [];
+    }
     return DEFAULT_ALLOWED_ORIGINS;
   }
 

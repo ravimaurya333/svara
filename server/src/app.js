@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 import { connectDB, getDatabaseStatus } from "./config/db.js";
 import { createCorsOptions } from "./config/cors.js";
 import { ensureDatabase } from "./middleware/ensureDatabase.js";
@@ -10,6 +11,14 @@ import quoteRoutes from "./routes/quoteRoutes.js";
 import chatRoutes from "./routes/chatRoutes.js";
 
 const app = express();
+
+// Security headers (API-only backend: omit restrictive CSP)
+app.disable("x-powered-by");
+app.use(
+  helmet({
+    contentSecurityPolicy: false,
+  })
+);
 
 // Middleware
 app.use(cors(createCorsOptions()));

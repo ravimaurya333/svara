@@ -1,6 +1,7 @@
 import { Router } from "express";
 import Mood, { VALID_MOODS } from "../models/Mood.js";
 import { verifyFirebaseToken } from "../middleware/verifyFirebaseToken.js";
+import { logSafeError } from "../utils/logSafeError.js";
 
 const router = Router();
 
@@ -83,7 +84,7 @@ router.post("/", async (req, res) => {
       entry: formatMoodEntry(entry),
     });
   } catch (error) {
-    console.error("POST /api/moods error:", error.message);
+    logSafeError("POST /api/moods error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to save mood check-in.",
@@ -127,7 +128,7 @@ router.get("/", async (req, res) => {
       entries: entries.map(formatMoodEntry),
     });
   } catch (error) {
-    console.error("GET /api/moods error:", error.message);
+    logSafeError("GET /api/moods error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to load mood history.",
@@ -163,7 +164,7 @@ router.get("/:dateKey", async (req, res) => {
       entry: formatMoodEntry(entry),
     });
   } catch (error) {
-    console.error("GET /api/moods/:dateKey error:", error.message);
+    logSafeError("GET /api/moods/:dateKey error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to load mood for this date.",

@@ -23,7 +23,7 @@ function loadServiceAccount() {
   const resolvedPath = path.resolve(process.cwd(), configuredPath.trim());
   if (!fs.existsSync(resolvedPath)) {
     throw new Error(
-      `Firebase service account file not found at ${configuredPath}. Place it in server/credentials/.`
+      "Firebase service account file not found. Verify FIREBASE_SERVICE_ACCOUNT_PATH in server/.env."
     );
   }
 

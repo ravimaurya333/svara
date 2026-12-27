@@ -2,6 +2,7 @@ import { Router } from "express";
 import Favorite from "../models/Favorite.js";
 import { QUOTES, QUOTES_BY_ID } from "../data/quotes.js";
 import { verifyFirebaseToken } from "../middleware/verifyFirebaseToken.js";
+import { logSafeError } from "../utils/logSafeError.js";
 
 const router = Router();
 const MS_PER_DAY = 86_400_000;
@@ -62,7 +63,7 @@ router.get("/favorites", verifyFirebaseToken, async (req, res) => {
       favorites,
     });
   } catch (error) {
-    console.error("GET /api/quotes/favorites error:", error.message);
+    logSafeError("GET /api/quotes/favorites error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to load favorite quotes.",
@@ -114,7 +115,7 @@ router.post("/:id/favorite", verifyFirebaseToken, async (req, res) => {
       },
     });
   } catch (error) {
-    console.error("POST /api/quotes/:id/favorite error:", error.message);
+    logSafeError("POST /api/quotes/:id/favorite error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to save favorite quote.",
@@ -142,7 +143,7 @@ router.delete("/:id/favorite", verifyFirebaseToken, async (req, res) => {
       message: "Quote removed from favorites.",
     });
   } catch (error) {
-    console.error("DELETE /api/quotes/:id/favorite error:", error.message);
+    logSafeError("DELETE /api/quotes/:id/favorite error", error);
     return res.status(500).json({
       success: false,
       message: "Unable to remove favorite quote.",
